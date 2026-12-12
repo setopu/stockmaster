@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - StockMaster</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container login-container">
+
+        <header>
+            <h1>Panadería las delicias</h1>
+        </header>
+
+        <!-- Logo representativo -->
+        <div class="logo-area" aria-hidden="true">
+            <svg class="bread-logo" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="80" r="70" fill="none" stroke="#1a1a1a" stroke-width="6"/>
+                <ellipse cx="100" cy="95" rx="55" ry="35" fill="#1a1a1a"/>
+                <path d="M60 85 Q100 50 140 85" fill="none" stroke="#c4a35a" stroke-width="3"/>
+                <path d="M75 40 Q80 25 70 15" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+                <path d="M100 35 Q105 20 95 10" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+                <path d="M125 40 Q130 25 120 15" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <h2 class="login-title">Iniciar sesión</h2>
+
+        {% if error %}
+        <div class="mensaje error" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/login" class="login-form">
+            <div class="input-group">
+                <label for="usuario">usuario</label>
+                <input type="text"
+                       id="usuario"
+                       name="usuario"
+                       placeholder="........"
+                       autocomplete="username"
+                       required
+                       autofocus
+                       aria-label="Nombre de usuario">
+            </div>
+
+            <div class="input-group">
+                <label for="password">contraseña</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="........"
+                       autocomplete="current-password"
+                       required
+                       aria-label="Contraseña">
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn btn-main">Entrar</button>
+            </div>
+        </form>
+
+        <p class="login-hint">
+            Usuario: <strong>admin</strong> &nbsp;·&nbsp; Contraseña: <strong>admin123</strong>
+        </p>
+    </div>
+</body>
+</html>
